@@ -1,0 +1,93 @@
+/* Design tokens para UX neurodivergente (paleta calma, alto contraste e foco claro) */
+
+:root {
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-size-base: 16px;
+  --line-height-base: 1.6;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --max-width: 980px;
+  --focus-ring: 3px solid #1d4ed8;
+}
+
+/* Tema padrão: Modo Calmo (baixo brilho, contraste confortável) */
+body[data-theme="calm"] {
+  --bg-page: #f6f8f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2f0;
+  --bg-accent-soft: #e3f0ea;
+  --border-color: #cfd9d4;
+  --text-primary: #1a2421;
+  --text-secondary: #43544e;
+  --accent-primary: #1f6f5b;
+  --accent-primary-hover: #175445;
+  --accent-on-primary: #ffffff;
+  --warn-bg: #fef7e6;
+  --warn-border: #d99b26;
+  --warn-text: #5c3d06;
+  --ok-bg: #e7f6ee;
+  --ok-border: #2a7f5b;
+  --ok-text: #144932;
+}
+
+/* Tema Alto Contraste (WCAG AAA) */
+body[data-theme="high-contrast"] {
+  --bg-page: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2f2f2;
+  --bg-accent-soft: #e6f0ff;
+  --border-color: #111111;
+  --text-primary: #000000;
+  --text-secondary: #1a1a1a;
+  --accent-primary: #003399;
+  --accent-primary-hover: #002266;
+  --accent-on-primary: #ffffff;
+  --warn-bg: #fff5cc;
+  --warn-border: #000000;
+  --warn-text: #000000;
+  --ok-bg: #e6ffe6;
+  --ok-border: #000000;
+  --ok-text: #000000;
+  --focus-ring: 4px solid #d97706;
+}
+
+/* Tema Escuro Suave (reduz fadiga visual em ambientes com pouca luz) */
+body[data-theme="dark-calm"] {
+  --bg-page: #131917;
+  --bg-surface: #1b2421;
+  --bg-subtle: #232f2b;
+  --bg-accent-soft: #1d352e;
+  --border-color: #364741;
+  --text-primary: #edf3f1;
+  --text-secondary: #b9c9c3;
+  --accent-primary: #52b79a;
+  --accent-primary-hover: #6bc8ad;
+  --accent-on-primary: #0e1714;
+  --warn-bg: #332711;
+  --warn-border: #d9a036;
+  --warn-text: #fce6b8;
+  --ok-bg: #153126;
+  --ok-border: #4ea885;
+  --ok-text: #cdeee0;
+  --focus-ring: 3px solid #93c5fd;
+}
+
+body[data-font="normal"] {
+  --text-size-base: 16px;
+}
+
+body[data-font="large"] {
+  --text-size-base: 19px;
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcordoClaro | Onboarding e Comunicação Clara no Trabalho</title>
+  <meta name="description" content="Ferramenta gratuita e privada para estruturar acordos de trabalho, traduzir demandas vagas em passos literais e apoiar gestores nos primeiros 90 dias.">
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+</head>
+<body data-theme="calm" data-font="normal" data-motion="reduced">
+  <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">AC</span>
+        <div>
+          <h1 class="brand-title">AcordoClaro</h1>
+          <p class="brand-subtitle">Comunicação literal e acordos de trabalho sem exposição de diagnóstico</p>
+        </div>
+      </div>
+
+      <section id="barra-sensorial" class="sensory-bar" aria-label="Barra de conforto sensorial"></section>
+    </div>
+
+    <nav class="primary-nav" aria-label="Navegação principal">
+      <div class="container nav-tabs" role="tablist">
+        <button
+          type="button"
+          class="nav-tab"
+          role="tab"
+          id="tab-acordo"
+          data-route="acordo"
+          aria-controls="painel-acordo"
+          aria-selected="true"
+        >
+          1. Meu Acordo de Trabalho
+        </button>
+        <button
+          type="button"
+          class="nav-tab"
+          role="tab"
+          id="tab-gestor"
+          data-route="gestor"
+          aria-controls="painel-gestor"
+          aria-selected="false"
+        >
+          2. Visão do Gestor e Equipe
+        </button>
+        <button
+          type="button"
+          class="nav-tab"
+          role="tab"
+          id="tab-tradutor"
+          data-route="tradutor"
+          aria-controls="painel-tradutor"
+          aria-selected="false"
+        >
+          3. Tradutor de Demandas
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal" class="container main-content" tabindex="-1">
+    <div id="status-anuncio" class="sr-only" role="status" aria-live="polite"></div>
+
+    <section
+      id="painel-acordo"
+      class="view-panel"
+      role="tabpanel"
+      aria-labelledby="tab-acordo"
+      data-panel="acordo"
+    ></section>
+
+    <section
+      id="painel-gestor"
+      class="view-panel"
+      role="tabpanel"
+      aria-labelledby="tab-gestor"
+      data-panel="gestor"
+      hidden
+    ></section>
+
+    <section
+      id="painel-tradutor"
+      class="view-panel"
+      role="tabpanel"
+      aria-labelledby="tab-tradutor"
+      data-panel="tradutor"
+      hidden
+    ></section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p>
+        <strong>Privacidade por padrão (LGPD):</strong> nenhum dado pessoal ou médico é enviado para servidores.
+        Suas preferências ficam apenas no seu navegador ou no link que você escolher compartilhar.
+      </p>
+      <p class="footer-meta">
+        Equipe Infinito | Autismo Tech 2026 (8ª Edição) | Código aberto sob licença MIT
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/js/main.js"></script>
+</body>
+</html>

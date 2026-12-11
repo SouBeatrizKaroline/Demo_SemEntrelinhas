@@ -1,0 +1,11 @@
+{
+  "name": "acordoclaro",
+  "version": "1.0.0",
+  "description": "Onboarding e comunicação literal no trabalho sem exposição de diagnóstico médico (Autismo Tech 2026 - Equipe Infinito).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/domain.test.mjs"
+  },
+  "license": "MIT"
+}
