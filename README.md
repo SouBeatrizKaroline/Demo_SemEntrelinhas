@@ -1,31 +1,31 @@
-# AcordoClaro
+# SemEntrelinhas
 
 **Onboarding e comunicação literal no trabalho para pessoas neurodivergentes e seus gestores, sem exposição de diagnóstico médico.**
 
 Projeto desenvolvido pela **Equipe Infinito** na **8ª Edição do Autismo Tech 2026 (AT-Q4-2026)**.
 
-## Por que o AcordoClaro existe?
+## Por que o SemEntrelinhas existe?
 
 Na pesquisa de campo conduzida pela Equipe Infinito (`n = 29` respondentes, sendo 62,1% pessoas neurodivergentes e 24,1% rede de apoio):
 - **77,8%** das pessoas neurodivergentes apontaram **Comunicação e Convivência** como barreira recorrente (e 62,1% na amostra geral).
 - **88,9%** das pessoas neurodivergentes recorrem a **esforço extra com desgaste (masking)** para lidar com barreiras, enquanto apenas **27,8%** usam ferramentas ou apps hoje.
 - **79,3%** da amostra está trabalhando atualmente, mas a sobrecarga média atinge **3,56/5,0** entre neurodivergentes.
 
-O **AcordoClaro** ataca o atrito diário nos **primeiros 90 dias de trabalho (ou de um projeto em equipe)** em áreas técnicas, administrativas, financeiras e de atendimento, sem pedir laudo, sem exigir cadastro e sem expor dados sensíveis em servidores.
+O **SemEntrelinhas** ataca o atrito diário nos **primeiros 90 dias de trabalho (ou de um projeto em equipe)** em áreas técnicas, administrativas, financeiras e de atendimento, sem pedir laudo, sem exigir cadastro e sem expor dados sensíveis em servidores.
 
 ## O que o MVP entrega hoje (pronto para uso)
 
 1. **Meu Acordo de Trabalho:** seleção rápida (1 minuto) de 5 combinados operacionais (canal de demandas, reuniões, foco, feedback e mudança de prioridade), gerando um **link privado compartilhável** que guarda os dados apenas na própria URL (hash Base64URL).
 2. **Visão do Gestor e Equipe:** ao abrir o link, a liderança recebe **3 microações práticas semanais**, um **roteiro de 1:1 de 5 minutos** e um **checklist de retenção de 30, 60 e 90 dias**.
 3. **Tradutor de Demandas:** motor linguístico 100% local com 4 exemplos reais (administrativo/financeiro, corporativo, tecnologia e atendimento/operações) que detecta expressões vagas ("pra ontem", "dá uma olhada", "toque a mais"), separa passos objetivos e gera uma resposta direta e educada pronta para copiar.
-4. **Barra de Conforto Sensorial:** alternância imediata entre **Modo Calmo**, **Alto Contraste (WCAG AAA)**, **Escuro Suave** e **Fonte Grande**, com animações desativadas por padrão.
+4. **Barra de Conforto Sensorial:** alternância imediata entre **Modo Calmo**, **Alto Contraste (WCAG AAA)**, **Modo Noturno** e **Fonte 120%**, com animações desativadas desde o início.
 
 ## Arquitetura e Código Limpo
 
 O projeto segue separação estrita entre **domínio puro**, **estado previsível** e **interface acessível**, sem frameworks pesados nem dependências externas:
 
 ```text
-HackathonAutismoTech2026_AcordoClaro/
+HackathonAutismoTech2026_SemEntrelinhas/
 ├── index.html                  # Entrada semântica HTML5 + ARIA + skip-link
 ├── package.json                # Configuração ESM e script de testes nativo
 ├── README.md                   # Documentação principal
@@ -34,7 +34,7 @@ HackathonAutismoTech2026_AcordoClaro/
 │   └── ARQUITETURA.md          # Decisões arquiteturais (ADR), LGPD e roadmap
 ├── src/
 │   ├── styles/
-│   │   ├── tokens.css          # Design tokens (calmo, alto contraste, escuro suave)
+│   │   ├── tokens.css          # Design tokens (calmo, alto contraste, modo noturno)
 │   │   ├── base.css            # Base acessível e redução de movimento
 │   │   └── components.css      # Componentes responsivos
 │   └── js/

@@ -3,7 +3,7 @@
  * Permite compartilhar o acordo via link sem banco de dados ou envio ao servidor.
  */
 
-import { AGREEMENT_DIMENSIONS, createDefaultAgreement } from './agreementSchema.js';
+import { AGREEMENT_DIMENSIONS, createInitialAgreement } from './agreementSchema.js';
 
 const MAX_TEXT_LENGTH = 160;
 const MAX_NOTE_LENGTH = 280;
@@ -20,8 +20,8 @@ function isValidOption(dimensionId, optionId) {
 }
 
 export function sanitizeAgreement(raw) {
-  const defaults = createDefaultAgreement();
-  if (!raw || typeof raw !== 'object') return defaults;
+  const initialValues = createInitialAgreement();
+  if (!raw || typeof raw !== 'object') return initialValues;
 
   const clean = {
     nome: sanitizeText(raw.nome, MAX_TEXT_LENGTH),
@@ -33,7 +33,7 @@ export function sanitizeAgreement(raw) {
     const candidate = raw[dimension.id];
     clean[dimension.id] = isValidOption(dimension.id, candidate)
       ? candidate
-      : defaults[dimension.id];
+      : initialValues[dimension.id];
   }
 
   return clean;

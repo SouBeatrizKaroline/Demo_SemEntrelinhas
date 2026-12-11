@@ -124,11 +124,11 @@ export function analyzeDemand(rawText) {
   const penalty = Math.min(findings.length * 18, 80);
   const clarityScore = Math.max(20, 100 - penalty);
 
-  let clarityLabel = 'Alta clareza operacional';
+  let clarityLabel = 'Alta objetividade operacional';
   if (clarityScore < 60) {
-    clarityLabel = 'Baixa clareza: alto risco de retrabalho ou desgaste';
+    clarityLabel = 'Muitas entrelinhas: alto risco de retrabalho ou desgaste';
   } else if (clarityScore < 85) {
-    clarityLabel = 'Clareza parcial: vale confirmar pontos faltantes';
+    clarityLabel = 'Objetividade parcial: vale confirmar pontos faltantes';
   }
 
   const steps = extractActionSteps(text);
@@ -140,7 +140,7 @@ export function analyzeDemand(rawText) {
   const selectedQuestions = questions.slice(0, 3);
   if (selectedQuestions.length === 0) {
     replyLines.length = 0;
-    replyLines.push('Recebi a demanda e o escopo está claro. Vou seguir com os passos combinados e aviso assim que concluir.');
+    replyLines.push('Recebi a demanda e o escopo está objetivo. Vou seguir com os passos combinados e aviso assim que concluir.');
   } else {
     selectedQuestions.forEach((question, index) => {
       replyLines.push(`${index + 1}. ${question}`);

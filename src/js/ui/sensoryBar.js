@@ -21,7 +21,7 @@ export function renderSensoryBar(container, store) {
   const themes = [
     { id: 'calm', label: 'Modo calmo' },
     { id: 'high-contrast', label: 'Alto contraste' },
-    { id: 'dark-calm', label: 'Escuro suave' }
+    { id: 'night-calm', label: 'Modo noturno' }
   ];
 
   const themeButtons = themes.map((item) =>
@@ -41,7 +41,7 @@ export function renderSensoryBar(container, store) {
     type: 'button',
     className: 'pill-btn',
     'aria-pressed': String(sensory.font === 'large'),
-    textContent: sensory.font === 'large' ? 'Fonte: Grande' : 'Fonte: Padrão',
+    textContent: sensory.font === 'large' ? 'Fonte: 120%' : 'Fonte: 100%',
     onClick: () => {
       const nextFont = sensory.font === 'large' ? 'normal' : 'large';
       store.updateSensory({ font: nextFont });

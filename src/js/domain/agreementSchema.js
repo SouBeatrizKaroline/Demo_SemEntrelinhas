@@ -21,7 +21,7 @@ export const AGREEMENT_DIMENSIONS = Object.freeze([
     options: [
       { id: 'pauta_previa', label: 'Preciso da pauta antes da reunião e prefiro câmera opcional' },
       { id: 'blocos_curtos', label: 'Prefiro reuniões objetivas de até 30 minutos com avisos prévios' },
-      { id: 'sem_restricao', label: 'Me adapto bem a reuniões síncronas, desde que tenham objetivo claro' }
+      { id: 'sem_restricao', label: 'Me adapto bem a reuniões síncronas, desde que tenham objetivo explícito' }
     ]
   },
   {
@@ -40,7 +40,7 @@ export const AGREEMENT_DIMENSIONS = Object.freeze([
     hint: 'Substitui indiretas por orientações concretas e acionáveis.',
     options: [
       { id: 'direto_escrito', label: 'Direto, literal e com exemplo prático do que ajustar (preferencialmente por escrito)' },
-      { id: 'um_a_um_calmo', label: 'Em conversa 1:1 agendada com antecedência e pauta clara' },
+      { id: 'um_a_um_calmo', label: 'Em conversa 1:1 agendada com antecedência e pauta objetiva' },
       { id: 'rapido_no_fluxo', label: 'Ajustes pontuais rápidos durante a tarefa, sempre com critério objetivo' }
     ]
   },
@@ -56,7 +56,7 @@ export const AGREEMENT_DIMENSIONS = Object.freeze([
   }
 ]);
 
-export function createDefaultAgreement() {
+export function createInitialAgreement() {
   return {
     nome: '',
     papel: '',

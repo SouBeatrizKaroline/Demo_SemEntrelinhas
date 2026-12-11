@@ -27,7 +27,7 @@ const MANAGER_ACTION_MAP = Object.freeze({
     },
     blocos_curtos: {
       title: 'Manter reuniões em blocos de até 30 minutos',
-      detail: 'Agende com antecedência mínima e encerre definindo claramente quem faz o quê.'
+      detail: 'Agende com antecedência mínima e encerre definindo objetivamente quem faz o quê.'
     },
     sem_restricao: {
       title: 'Garantir objetivo explícito em cada convite',
@@ -82,7 +82,7 @@ const ONBOARDING_MILESTONES = Object.freeze([
   {
     period: '30 dias',
     focus: 'Alinhar o básico sem ruído',
-    action: 'Validar o Acordo de Trabalho na primeira semana e confirmar se canal de demandas, pauta de reuniões e critérios de pronto estão claros.'
+    action: 'Validar o Acordo de Trabalho na primeira semana e confirmar se canal de demandas, pauta de reuniões e critérios de pronto estão explícitos.'
   },
   {
     period: '60 dias',
@@ -115,7 +115,7 @@ export function buildManagerPlaybook(agreement) {
   const topThreeWeekly = actions.slice(0, 3);
 
   const ritual1on1 = [
-    'Pergunta 1: As demandas desta semana chegaram com prazo e critério de pronto claros?',
+    'Pergunta 1: As demandas desta semana chegaram com prazo e critério de pronto explícitos?',
     'Pergunta 2: Alguma reunião, mensagem ou mudança de prioridade gerou desgaste evitável?',
     'Pergunta 3: Existe algum ajuste simples que podemos testar no nosso acordo na próxima semana?'
   ];
@@ -133,7 +133,7 @@ export function buildManagerPlaybook(agreement) {
 export function formatAgreementPlainText(agreement) {
   const playbook = buildManagerPlaybook(agreement);
   const lines = [
-    'ACORDO DE TRABALHO (AcordoClaro)',
+    'ACORDO DE TRABALHO (SemEntrelinhas)',
     `${playbook.headline}`,
     ''
   ];

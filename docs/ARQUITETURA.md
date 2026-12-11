@@ -1,6 +1,6 @@
-# Arquitetura de Software do AcordoClaro
+# Arquitetura de Software do SemEntrelinhas
 
-Este documento registra as decisões arquiteturais, os princípios de código limpo, a estratégia de privacidade (LGPD) e o caminho de escalabilidade do **AcordoClaro** (MVP da Equipe Infinito no Autismo Tech 2026).
+Este documento registra as decisões arquiteturais, os princípios de código limpo, a estratégia de privacidade (LGPD) e o caminho de escalabilidade do **SemEntrelinhas** (MVP da Equipe Infinito no Autismo Tech 2026).
 
 ## 1. Princípios Arquiteturais
 
@@ -8,7 +8,7 @@ Este documento registra as decisões arquiteturais, os princípios de código li
    - `src/js/domain/`: regras puras de negócio (esquema do acordo, codificação segura, tradução para gestor com marcos de 30/60/90 dias e motor linguístico de demandas). Não depende de `window`, `document` ou APIs externas, o que permite testes unitários determinísticos em Node.js.
    - `src/js/state/`: gerenciamento centralizado de estado (`store.js`) com fluxo previsível (pub/sub) e persistência local tolerante a falhas.
    - `src/js/ui/`: renderização acessível e modular, isolando toda manipulação de DOM no utilitário seguro `dom.js`.
-2. **Privacidade por padrão (Privacy by Design / LGPD):**
+2. **Privacidade desde o início (Privacy by Design / LGPD):**
    - Nenhum dado clínico, diagnóstico médico ou laudo é coletado.
    - Não há banco de dados remoto, cookies de rastreamento ou autenticação no MVP.
    - O link compartilhável (`#gestor?a=<payload>`) codifica apenas preferências operacionais em Base64URL no fragmento de hash da URL, que por especificação HTTP não é enviado em requisições de servidor.
@@ -16,8 +16,8 @@ Este documento registra as decisões arquiteturais, os princípios de código li
    - Toda renderização de texto fornecido pelo usuário utiliza `textContent` / `createTextNode` via `dom.js` (nunca `innerHTML` com dados dinâmicos).
    - O módulo `agreementCodec.js` aplica validação por lista fechada (allowlist) em todas as dimensões e limita o tamanho dos campos de texto livre.
 4. **Acessibilidade neurodivergente (UX/UI):**
-   - Design tokens semânticos em `tokens.css` para **Modo Calmo** (padrão), **Alto Contraste (WCAG AAA)** e **Escuro Suave**.
-   - Animações e transições desativadas por padrão (`data-motion="reduced"`), foco visível consistente (`:focus-visible`), `skip-link`, papéis ARIA de abas (`tablist`/`tab`/`tabpanel`) e anúncios via `aria-live="polite"`.
+   - Design tokens semânticos em `tokens.css` para **Modo Calmo** (inicial), **Alto Contraste (WCAG AAA)** e **Modo Noturno**.
+   - Animações e transições desativadas desde o início (`data-motion="reduced"`), foco visível consistente (`:focus-visible`), `skip-link`, papéis ARIA de abas (`tablist`/`tab`/`tabpanel`) e anúncios via `aria-live="polite"`.
    - Zero dependências externas (sem CDN, sem build obrigatório), garantindo abertura instantânea e estabilidade em qualquer navegador.
 
 ## 2. Fluxo de Dados do MVP

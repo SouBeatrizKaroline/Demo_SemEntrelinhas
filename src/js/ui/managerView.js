@@ -15,7 +15,7 @@ export function renderManagerView(container, store, onGoToAgreement) {
   const intro = el('div', { className: 'panel-intro' }, [
     el('h2', { textContent: '2. Visão do Gestor e Equipe' }),
     el('p', {
-      textContent: 'Resumo operacional para lideranças e colegas aplicarem na prática nos primeiros 90 dias, com foco em clareza de combinados, previsibilidade e retenção.'
+      textContent: 'Resumo operacional para lideranças e colegas aplicarem na prática nos primeiros 90 dias, com foco em objetividade nos combinados, previsibilidade e retenção.'
     })
   ]);
 

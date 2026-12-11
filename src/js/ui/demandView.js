@@ -113,9 +113,9 @@ export function mountDemandView(container, store) {
     ]);
 
     const analysisCard = el('div', { className: 'card' }, [
-      el('h3', { textContent: 'Diagnóstico de clareza' }),
+      el('h3', { textContent: 'Diagnóstico de objetividade' }),
       el('div', { className: scoreNoticeClass }, [
-        el('strong', { textContent: `Índice de clareza: ${result.clarityScore}/100 | ` }),
+        el('strong', { textContent: `Índice de objetividade: ${result.clarityScore}/100 | ` }),
         result.clarityLabel
       ]),
       el('h3', { textContent: 'Pontos ambíguos encontrados' }),

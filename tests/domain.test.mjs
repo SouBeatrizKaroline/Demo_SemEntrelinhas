@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { createDefaultAgreement } from '../src/js/domain/agreementSchema.js';
+import { createInitialAgreement } from '../src/js/domain/agreementSchema.js';
 import { encodeAgreement, decodeAgreement, sanitizeAgreement } from '../src/js/domain/agreementCodec.js';
 import { buildManagerPlaybook, formatAgreementPlainText } from '../src/js/domain/managerTranslator.js';
 import { analyzeDemand, SAMPLE_DEMANDS } from '../src/js/domain/demandTranslator.js';
 
 test('agreementCodec: codifica e decodifica com integridade e acentuação PT-BR', () => {
   const original = {
-    ...createDefaultAgreement(),
+    ...createInitialAgreement(),
     nome: 'Beatriz Karoline',
     papel: 'Equipe Infinito (Produto e Dev)',
     reunioes: 'blocos_curtos',
@@ -22,7 +22,7 @@ test('agreementCodec: codifica e decodifica com integridade e acentuação PT-BR
   assert.deepEqual(decoded.data, original);
 });
 
-test('agreementCodec: sanitiza opções inválidas para padrões seguros', () => {
+test('agreementCodec: sanitiza opções inválidas para valores seguros', () => {
   const sanitized = sanitizeAgreement({
     nome: '   Ana   ',
     canalDemandas: 'valor_inexistente',
@@ -42,7 +42,7 @@ test('agreementCodec: retorna erro controlado para token corrompido', () => {
 
 test('managerTranslator: gera 3 microações semanais, roteiro 1:1 e marcos 30/60/90 dias', () => {
   const agreement = {
-    ...createDefaultAgreement(),
+    ...createInitialAgreement(),
     nome: 'Jefferson',
     papel: 'Desenvolvimento'
   };
@@ -55,7 +55,7 @@ test('managerTranslator: gera 3 microações semanais, roteiro 1:1 e marcos 30/6
   assert.match(playbook.headline, /Jefferson/);
 
   const plainText = formatAgreementPlainText(agreement);
-  assert.match(plainText, /ACORDO DE TRABALHO/);
+  assert.match(plainText, /ACORDO DE TRABALHO \(SemEntrelinhas\)/);
   assert.match(plainText, /3 combinados práticos/);
 });
 
@@ -64,13 +64,13 @@ test('demandTranslator: identifica ambiguidades nos 4 exemplos reais e gera resp
     const analysis = analyzeDemand(sample.text);
     assert.equal(analysis.isEmpty, false);
     assert.ok(analysis.findings.length >= 2, `Esperava ambiguidades em ${sample.id}`);
-    assert.ok(analysis.clarityScore < 85, `Esperava clareza reduzida em ${sample.id}`);
+    assert.ok(analysis.clarityScore < 85, `Esperava objetividade reduzida em ${sample.id}`);
     assert.ok(analysis.questions.length >= 1);
     assert.ok(analysis.replyDraft.includes('1.'));
   }
 });
 
-test('demandTranslator: reconhece demanda clara com prazo explícito', () => {
+test('demandTranslator: reconhece demanda objetiva com prazo explícito', () => {
   const clearMessage = 'Atualize o arquivo relatorio_q4.pdf com os 3 gráficos finais e envie no canal #entregas até sexta 14/12 às 18h.';
   const analysis = analyzeDemand(clearMessage);
 

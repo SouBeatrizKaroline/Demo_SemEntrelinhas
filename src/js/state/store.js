@@ -3,12 +3,12 @@
  * Nenhum dado sai do navegador do usuário.
  */
 
-import { createDefaultAgreement } from '../domain/agreementSchema.js';
+import { createInitialAgreement } from '../domain/agreementSchema.js';
 import { sanitizeAgreement } from '../domain/agreementCodec.js';
 
-const STORAGE_KEY = 'acordoclaro_state_v1';
+const STORAGE_KEY = 'sementrelinhas_state_v1';
 
-const DEFAULT_SENSORY = Object.freeze({
+const INITIAL_SENSORY = Object.freeze({
   theme: 'calm',
   font: 'normal',
   motion: 'reduced'
@@ -22,15 +22,15 @@ function loadPersistedState() {
     return {
       agreement: sanitizeAgreement(parsed.agreement),
       sensory: {
-        theme: ['calm', 'high-contrast', 'dark-calm'].includes(parsed.sensory?.theme)
+        theme: ['calm', 'high-contrast', 'night-calm'].includes(parsed.sensory?.theme)
           ? parsed.sensory.theme
-          : DEFAULT_SENSORY.theme,
+          : INITIAL_SENSORY.theme,
         font: ['normal', 'large'].includes(parsed.sensory?.font)
           ? parsed.sensory.font
-          : DEFAULT_SENSORY.font,
+          : INITIAL_SENSORY.font,
         motion: ['reduced', 'standard'].includes(parsed.sensory?.motion)
           ? parsed.sensory.motion
-          : DEFAULT_SENSORY.motion
+          : INITIAL_SENSORY.motion
       }
     };
   } catch {
@@ -43,11 +43,11 @@ export function createStore() {
 
   let state = {
     route: 'acordo',
-    agreement: persisted ? persisted.agreement : createDefaultAgreement(),
+    agreement: persisted ? persisted.agreement : createInitialAgreement(),
     sharedAgreement: null,
     sharedError: '',
     demandInput: '',
-    sensory: persisted ? persisted.sensory : { ...DEFAULT_SENSORY }
+    sensory: persisted ? persisted.sensory : { ...INITIAL_SENSORY }
   };
 
   const listeners = new Set();
@@ -96,7 +96,7 @@ export function createStore() {
     resetAgreement() {
       state = {
         ...state,
-        agreement: createDefaultAgreement()
+        agreement: createInitialAgreement()
       };
       persist();
       notify();

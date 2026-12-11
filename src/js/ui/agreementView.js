@@ -171,7 +171,7 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
       el('button', {
         type: 'button',
         className: 'btn',
-        textContent: 'Restaurar padrão',
+        textContent: 'Restaurar seleção inicial',
         onClick: () => {
           store.resetAgreement();
           const resetData = store.getState().agreement;
@@ -183,7 +183,7 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
               r.checked = r.value === resetData[dimId];
             });
           }
-          showFeedback('Preferências restauradas para o padrão inicial.');
+          showFeedback('Preferências restauradas para a seleção inicial.');
         }
       })
     ])
