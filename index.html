@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SemEntrelinhas | Onboarding e Comunicação Literal no Trabalho</title>
   <meta name="description" content="Ferramenta gratuita e privada para estruturar acordos de trabalho, traduzir demandas vagas em passos literais e apoiar gestores nos primeiros 90 dias.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./src/styles/tokens.css">
   <link rel="stylesheet" href="./src/styles/base.css">
   <link rel="stylesheet" href="./src/styles/components.css">
@@ -15,10 +18,20 @@
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">SE</span>
-        <div>
-          <h1 class="brand-title">SemEntrelinhas</h1>
-          <p class="brand-subtitle">Comunicação literal e acordos de trabalho sem exposição de diagnóstico</p>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="6" width="22" height="3.2" rx="1.6" fill="currentColor"/>
+            <rect x="3" y="12.4" width="15" height="3.2" rx="1.6" fill="currentColor" opacity="0.82"/>
+            <rect x="3" y="18.8" width="22" height="3.2" rx="1.6" fill="currentColor"/>
+            <circle cx="22.5" cy="14" r="2.5" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title-row">
+            <h1 class="brand-title">SemEntrelinhas</h1>
+            <span class="brand-tag">MVP 2026</span>
+          </div>
+          <p class="brand-subtitle">Acordos de trabalho e comunicação literal sem exposição de diagnóstico</p>
         </div>
       </div>
 
@@ -36,7 +49,8 @@
           aria-controls="painel-acordo"
           aria-selected="true"
         >
-          1. Meu Acordo de Trabalho
+          <span class="tab-step" aria-hidden="true">1</span>
+          <span class="tab-text">Meu Acordo de Trabalho</span>
         </button>
         <button
           type="button"
@@ -47,7 +61,8 @@
           aria-controls="painel-gestor"
           aria-selected="false"
         >
-          2. Visão do Gestor e Equipe
+          <span class="tab-step" aria-hidden="true">2</span>
+          <span class="tab-text">Visão do Gestor e Equipe</span>
         </button>
         <button
           type="button"
@@ -58,7 +73,8 @@
           aria-controls="painel-tradutor"
           aria-selected="false"
         >
-          3. Tradutor de Demandas
+          <span class="tab-step" aria-hidden="true">3</span>
+          <span class="tab-text">Tradutor de Demandas</span>
         </button>
       </div>
     </nav>
@@ -96,10 +112,13 @@
 
   <footer class="site-footer" role="contentinfo">
     <div class="container footer-inner">
-      <p>
-        <strong>Privacidade desde o início (LGPD):</strong> nenhum dado pessoal ou médico é enviado para servidores.
-        Suas preferências ficam apenas no seu navegador ou no link que você escolher compartilhar.
-      </p>
+      <div class="footer-privacy">
+        <span class="privacy-dot" aria-hidden="true"></span>
+        <p>
+          <strong>Privacidade desde o início (LGPD):</strong> nenhum dado pessoal ou médico é enviado para servidores.
+          Suas preferências ficam apenas no seu navegador ou no link que você escolher compartilhar.
+        </p>
+      </div>
       <p class="footer-meta">
         Equipe Infinito | Autismo Tech 2026 (8ª Edição) | Código aberto sob licença MIT
       </p>

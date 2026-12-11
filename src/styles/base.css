@@ -8,6 +8,7 @@
 
 html {
   font-size: var(--text-size-base);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
@@ -15,6 +16,8 @@ body {
   font-family: var(--font-sans);
   line-height: var(--line-height-base);
   background-color: var(--bg-page);
+  background-image: var(--bg-page-accent);
+  background-attachment: fixed;
   color: var(--text-primary);
   min-height: 100vh;
   display: flex;
@@ -67,12 +70,25 @@ body[data-motion="reduced"] *::after {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-5);
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 var(--space-4);
+  }
 }
 
 h1,
 h2,
 h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-top: 0;
+}
+
 p,
 ul,
 ol {

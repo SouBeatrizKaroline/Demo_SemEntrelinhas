@@ -1,11 +1,12 @@
-/* Design tokens para UX neurodivergente (paleta calma, alto contraste e foco visível) */
+/* Design tokens para UX neurodivergente: calma visual, hierarquia limpa e foco visível */
 
 :root {
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --text-size-base: 16px;
-  --line-height-base: 1.6;
+  --line-height-base: 1.65;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -13,74 +14,98 @@
   --space-4: 1rem;
   --space-5: 1.5rem;
   --space-6: 2rem;
+  --space-7: 2.75rem;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
 
-  --max-width: 980px;
-  --focus-ring: 3px solid #1d4ed8;
+  --max-width: 1120px;
+  --focus-ring: 3px solid #2563eb;
 }
 
-/* Tema inicial: Modo Calmo (baixo brilho, contraste confortável) */
 body[data-theme="calm"] {
-  --bg-page: #f6f8f7;
+  --bg-page: #f3f6f4;
+  --bg-page-accent: radial-gradient(circle at 12% 0%, rgba(15, 118, 110, 0.07), transparent 42%),
+                    radial-gradient(circle at 88% 8%, rgba(30, 64, 175, 0.05), transparent 38%);
   --bg-surface: #ffffff;
-  --bg-subtle: #edf2f0;
-  --bg-accent-soft: #e3f0ea;
-  --border-color: #cfd9d4;
-  --text-primary: #1a2421;
-  --text-secondary: #43544e;
-  --accent-primary: #1f6f5b;
-  --accent-primary-hover: #175445;
+  --bg-surface-muted: #f8faf9;
+  --bg-subtle: #eaf0ed;
+  --bg-accent-soft: #e6f4f0;
+  --bg-hero: linear-gradient(135deg, #ffffff 0%, #ebf5f1 100%);
+  --border-color: #d6e0dc;
+  --border-strong: #b6c7c0;
+  --text-primary: #13221f;
+  --text-secondary: #485c57;
+  --text-muted: #647872;
+  --accent-primary: #0f766e;
+  --accent-primary-hover: #0b5c56;
+  --accent-secondary: #1e40af;
   --accent-on-primary: #ffffff;
-  --warn-bg: #fef7e6;
-  --warn-border: #d99b26;
-  --warn-text: #5c3d06;
-  --ok-bg: #e7f6ee;
-  --ok-border: #2a7f5b;
-  --ok-text: #144932;
+  --warn-bg: #fff8eb;
+  --warn-border: #e5a93c;
+  --warn-text: #694105;
+  --ok-bg: #ebf8f2;
+  --ok-border: #2a8a67;
+  --ok-text: #114c37;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 24px rgba(15, 23, 42, 0.055), 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
-/* Tema Alto Contraste (WCAG AAA) */
 body[data-theme="high-contrast"] {
   --bg-page: #ffffff;
+  --bg-page-accent: none;
   --bg-surface: #ffffff;
-  --bg-subtle: #f2f2f2;
+  --bg-surface-muted: #f7f7f7;
+  --bg-subtle: #efefef;
   --bg-accent-soft: #e6f0ff;
+  --bg-hero: #ffffff;
   --border-color: #111111;
+  --border-strong: #000000;
   --text-primary: #000000;
-  --text-secondary: #1a1a1a;
+  --text-secondary: #141414;
+  --text-muted: #262626;
   --accent-primary: #003399;
-  --accent-primary-hover: #002266;
+  --accent-primary-hover: #001f66;
+  --accent-secondary: #003399;
   --accent-on-primary: #ffffff;
-  --warn-bg: #fff5cc;
+  --warn-bg: #fff4bd;
   --warn-border: #000000;
   --warn-text: #000000;
-  --ok-bg: #e6ffe6;
+  --ok-bg: #e2ffe2;
   --ok-border: #000000;
   --ok-text: #000000;
+  --shadow-sm: none;
+  --shadow-md: none;
   --focus-ring: 4px solid #d97706;
 }
 
-/* Tema Modo Noturno (reduz fadiga visual em ambientes com pouca luz) */
 body[data-theme="night-calm"] {
-  --bg-page: #131917;
-  --bg-surface: #1b2421;
-  --bg-subtle: #232f2b;
-  --bg-accent-soft: #1d352e;
-  --border-color: #364741;
-  --text-primary: #edf3f1;
-  --text-secondary: #b9c9c3;
-  --accent-primary: #52b79a;
-  --accent-primary-hover: #6bc8ad;
-  --accent-on-primary: #0e1714;
-  --warn-bg: #332711;
-  --warn-border: #d9a036;
-  --warn-text: #fce6b8;
-  --ok-bg: #153126;
-  --ok-border: #4ea885;
-  --ok-text: #cdeee0;
+  --bg-page: #0e1413;
+  --bg-page-accent: radial-gradient(circle at 12% 0%, rgba(45, 212, 191, 0.07), transparent 44%);
+  --bg-surface: #161f1d;
+  --bg-surface-muted: #1b2624;
+  --bg-subtle: #202d2a;
+  --bg-accent-soft: #17332d;
+  --bg-hero: linear-gradient(135deg, #16211f 0%, #192d29 100%);
+  --border-color: #2c3d39;
+  --border-strong: #3f5550;
+  --text-primary: #edf4f2;
+  --text-secondary: #b4c6c0;
+  --text-muted: #8ea39c;
+  --accent-primary: #34c3a4;
+  --accent-primary-hover: #52d4b8;
+  --accent-secondary: #93c5fd;
+  --accent-on-primary: #081c17;
+  --warn-bg: #2c210e;
+  --warn-border: #d99b26;
+  --warn-text: #fde3ae;
+  --ok-bg: #122c23;
+  --ok-border: #3eb489;
+  --ok-text: #c7f0df;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
   --focus-ring: 3px solid #93c5fd;
 }
 
@@ -89,5 +114,5 @@ body[data-font="normal"] {
 }
 
 body[data-font="large"] {
-  --text-size-base: 19px;
+  --text-size-base: 18.5px;
 }

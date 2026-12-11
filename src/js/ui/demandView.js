@@ -1,6 +1,6 @@
 /**
  * Tela 3: Tradutor de Demandas.
- * Analisa mensagens de trabalho localmente, identifica ambiguidades e gera perguntas diretas.
+ * Analisa mensagens de trabalho localmente com medidor de objetividade, chips destacados e resposta pronta.
  */
 
 import { SAMPLE_DEMANDS, analyzeDemand } from '../domain/demandTranslator.js';
@@ -8,9 +8,19 @@ import { el, copyToClipboard, announce } from './dom.js';
 
 export function mountDemandView(container, store) {
   const intro = el('div', { className: 'panel-intro' }, [
-    el('h2', { textContent: '3. Tradutor de Demandas' }),
-    el('p', {
-      textContent: 'Cole uma mensagem vaga de trabalho (ou teste um exemplo real). O motor local identifica pontos ambíguos, separa passos literais e monta uma resposta educada e direta.'
+    el('div', { className: 'panel-intro-copy' }, [
+      el('span', { className: 'eyebrow', textContent: 'Passo 3 de 3 · Motor linguístico local' }),
+      el('h2', { textContent: 'Tradutor de Demandas Sem Entrelinhas' }),
+      el('p', {
+        textContent: 'Cole uma mensagem vaga de trabalho ou clique em um dos 4 exemplos reais. O motor local aponta subtextos, organiza passos literais e sugere uma resposta educada e direta.'
+      })
+    ]),
+    el('img', {
+      src: './assets/mascote.svg',
+      alt: 'Mascote do SemEntrelinhas',
+      width: '108',
+      height: '108',
+      style: 'flex-shrink: 0;'
     })
   ]);
 
@@ -28,7 +38,7 @@ export function mountDemandView(container, store) {
     SAMPLE_DEMANDS.map((sample) =>
       el('button', {
         type: 'button',
-        className: 'pill-btn',
+        className: 'example-btn',
         textContent: sample.label,
         onClick: () => {
           textArea.value = sample.text;
@@ -41,7 +51,7 @@ export function mountDemandView(container, store) {
 
   const inputCard = el('div', { className: 'card' }, [
     el('h3', { textContent: 'Mensagem ou pedido recebido' }),
-    el('p', { className: 'field-hint', textContent: 'Teste rápido com mensagens comuns do dia a dia:' }),
+    el('p', { className: 'field-hint', textContent: 'Teste rápido com situações reais de diferentes áreas:' }),
     exampleChips,
     el('label', { className: 'field-label', for: 'campo-demanda', textContent: 'Texto da demanda' }),
     textArea,
@@ -71,31 +81,45 @@ export function mountDemandView(container, store) {
           el('h3', { textContent: 'Resultado da análise literal' }),
           el('p', {
             className: 'field-hint',
-            textContent: 'Clique em um dos 4 exemplos ao lado ou cole uma mensagem real para ver os pontos ambíguos, os passos objetivos e a resposta pronta.'
+            textContent: 'Clique em um dos 4 exemplos ao lado ou cole uma mensagem real para ver o índice de objetividade, os trechos ambíguos e a resposta pronta.'
           })
         ])
       );
       return;
     }
 
-    const scoreNoticeClass = result.clarityScore >= 85 ? 'notice notice-ok' : 'notice notice-warn';
+    const isWarn = result.clarityScore < 85;
+
+    const scorePanel = el('div', { className: 'score-panel' }, [
+      el('div', { className: 'score-header' }, [
+        el('span', { className: 'field-label', style: 'margin: 0;', textContent: 'Índice de objetividade' }),
+        el('span', { className: 'score-value', textContent: `${result.clarityScore}/100` })
+      ]),
+      el('div', { className: 'score-track', role: 'progressbar', 'aria-valuenow': String(result.clarityScore), 'aria-valuemin': '0', 'aria-valuemax': '100' }, [
+        el('div', {
+          className: isWarn ? 'score-fill is-warn' : 'score-fill',
+          style: `width: ${result.clarityScore}%;`
+        })
+      ]),
+      el('p', { className: 'score-caption', textContent: result.clarityLabel })
+    ]);
 
     const findingsList = result.findings.length > 0
-      ? el('ul', { className: 'summary-list' }, result.findings.map((item) =>
+      ? el('ul', { className: 'finding-list' }, result.findings.map((item) =>
           el('li', {}, [
-            el('strong', { textContent: `${item.label}: ` }),
-            `trecho detectado "${item.matchedTerm}".`
+            el('strong', { textContent: `${item.label}:` }),
+            el('span', { className: 'term-chip', textContent: item.matchedTerm })
           ])
         ))
-      : el('p', { textContent: 'Nenhuma ambiguidade crítica detectada nesta mensagem.' });
+      : el('div', { className: 'notice notice-ok', textContent: 'Nenhuma entrelinha crítica detectada nesta mensagem.' });
 
     const stepsList = el('ol', { className: 'action-list' }, result.steps.map((step) => el('li', { textContent: step })));
 
     const copyBanner = el('div', { className: 'notice notice-ok', hidden: true });
 
-    const replyCard = el('div', { className: 'card' }, [
+    const replyCard = el('div', { className: 'card card-accent' }, [
       el('h3', { textContent: 'Resposta direta sugerida para enviar' }),
-      el('div', { className: 'output-box', style: 'white-space: pre-wrap;', textContent: result.replyDraft }),
+      el('div', { className: 'reply-box', textContent: result.replyDraft }),
       copyBanner,
       el('div', { className: 'actions-row' }, [
         el('button', {
@@ -114,10 +138,7 @@ export function mountDemandView(container, store) {
 
     const analysisCard = el('div', { className: 'card' }, [
       el('h3', { textContent: 'Diagnóstico de objetividade' }),
-      el('div', { className: scoreNoticeClass }, [
-        el('strong', { textContent: `Índice de objetividade: ${result.clarityScore}/100 | ` }),
-        result.clarityLabel
-      ]),
+      scorePanel,
       el('h3', { textContent: 'Pontos ambíguos encontrados' }),
       findingsList,
       el('h3', { textContent: 'Passos literais extraídos' }),
@@ -127,7 +148,7 @@ export function mountDemandView(container, store) {
     resultsColumn.append(analysisCard, replyCard);
   }
 
-  const layout = el('div', { className: 'grid-two' }, [inputCard, resultsColumn]);
+  const layout = el('div', { className: 'grid-two-equal' }, [inputCard, resultsColumn]);
   container.replaceChildren(intro, layout);
   renderAnalysis(store.getState().demandInput);
 

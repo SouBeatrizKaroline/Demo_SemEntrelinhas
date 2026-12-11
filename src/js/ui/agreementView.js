@@ -1,6 +1,6 @@
 /**
  * Tela 1: Meu Acordo de Trabalho.
- * Montagem em 1 minuto, foco preservado durante digitação e link compartilhável privado.
+ * Montagem em 1 minuto, cartões com destaque visual na seleção e prévia fixa ao lado.
  */
 
 import { AGREEMENT_DIMENSIONS } from '../domain/agreementSchema.js';
@@ -18,9 +18,24 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
   const { agreement } = store.getState();
 
   const intro = el('div', { className: 'panel-intro' }, [
-    el('h2', { textContent: '1. Meu Acordo de Trabalho' }),
-    el('p', {
-      textContent: 'Escolha como você produz melhor no dia a dia. Sem perguntas médicas, sem login e sem cadastro em servidor: você decide com quem compartilhar o link.'
+    el('div', { className: 'panel-intro-copy' }, [
+      el('span', { className: 'eyebrow', textContent: 'Passo 1 de 3 · Primeiros 90 dias' }),
+      el('h2', { textContent: 'Monte seu Acordo de Trabalho em 1 minuto' }),
+      el('p', {
+        textContent: 'Defina combinados práticos de comunicação, reuniões e foco sem precisar expor diagnóstico médico. Você escolhe se e com quem compartilhar o link.'
+      }),
+      el('div', { className: 'trust-pills', style: 'margin-top: 0.9rem;' }, [
+        el('span', { className: 'trust-pill', textContent: 'Sem diagnóstico médico' }),
+        el('span', { className: 'trust-pill', textContent: 'Zero servidor (LGPD)' }),
+        el('span', { className: 'trust-pill', textContent: 'Pronto para Teams, Slack ou WhatsApp' })
+      ])
+    ]),
+    el('img', {
+      src: './assets/mascote.svg',
+      alt: 'Mascote do SemEntrelinhas: capivara calma com fone de conforto sensorial segurando um cartão de combinados literais',
+      width: '124',
+      height: '124',
+      style: 'flex-shrink: 0;'
     })
   ]);
 
@@ -28,7 +43,7 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
     className: 'output-box',
     'aria-label': 'Link compartilhável do acordo'
   });
-  const weeklyList = el('ol', { className: 'action-list' });
+  const weeklyList = el('ol', { className: 'numbered-cards' });
   const feedbackBanner = el('div', { className: 'notice notice-ok', hidden: true });
 
   const showFeedback = (message) => {
@@ -37,15 +52,29 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
     announce(message);
   };
 
+  const optionLabelMap = new Map();
+
   function syncOutputs(currentAgreement) {
     const shareUrl = buildShareUrl(currentAgreement);
     const playbook = buildManagerPlaybook(currentAgreement);
     shareUrlBox.textContent = shareUrl;
+
+    for (const [dimId, labelEntries] of optionLabelMap.entries()) {
+      for (const { optionId, labelNode, radio } of labelEntries) {
+        const isSelected = currentAgreement[dimId] === optionId;
+        radio.checked = isSelected;
+        labelNode.classList.toggle('is-selected', isSelected);
+      }
+    }
+
     weeklyList.replaceChildren(
-      ...playbook.topThreeWeekly.map((item) =>
-        el('li', {}, [
-          el('strong', { textContent: `${item.title}: ` }),
-          item.detail
+      ...playbook.topThreeWeekly.map((item, idx) =>
+        el('li', { className: 'numbered-card' }, [
+          el('span', { className: 'step-badge', 'aria-hidden': 'true', textContent: String(idx + 1) }),
+          el('div', { className: 'numbered-card-body' }, [
+            el('strong', { textContent: item.title }),
+            el('p', { textContent: item.detail })
+          ])
         ])
       )
     );
@@ -66,24 +95,28 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
     type: 'text',
     className: 'text-input',
     maxlength: '160',
-    placeholder: 'Ex.: Desenvolvimento, Design, Produto, Equipe Infinito',
+    placeholder: 'Ex.: Produto, Financeiro, Dev, Equipe Infinito',
     value: agreement.papel,
     onInput: (event) => store.updateAgreementField('papel', event.target.value)
   });
 
   const formCard = el('div', { className: 'card' }, [
     el('h3', { textContent: 'Identificação opcional e combinados operacionais' }),
-    el('div', { className: 'field-group' }, [
-      el('label', { className: 'field-label', for: 'campo-nome', textContent: 'Seu nome ou apelido (opcional)' }),
-      nameInput
-    ]),
-    el('div', { className: 'field-group' }, [
-      el('label', { className: 'field-label', for: 'campo-papel', textContent: 'Seu papel ou equipe (opcional)' }),
-      roleInput
+    el('p', {
+      className: 'field-hint',
+      textContent: 'Todas as opções abaixo descrevem apenas preferências de rotina de trabalho.'
+    }),
+    el('div', { className: 'field-row' }, [
+      el('div', { className: 'field-group field-group-plain' }, [
+        el('label', { className: 'field-label', for: 'campo-nome', textContent: 'Seu nome ou apelido (opcional)' }),
+        nameInput
+      ]),
+      el('div', { className: 'field-group field-group-plain' }, [
+        el('label', { className: 'field-label', for: 'campo-papel', textContent: 'Seu papel ou equipe (opcional)' }),
+        roleInput
+      ])
     ])
   ]);
-
-  const radioMap = new Map();
 
   for (const dimension of AGREEMENT_DIMENSIONS) {
     const fieldset = el('fieldset', { className: 'field-group', style: 'border: 0; padding: 0;' }, [
@@ -92,29 +125,33 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
     ]);
 
     const optionsWrap = el('div', { className: 'option-list' });
-    const radiosForDimension = [];
+    const entries = [];
 
     for (const option of dimension.options) {
       const inputId = `${dimension.id}-${option.id}`;
+      const isSelected = agreement[dimension.id] === option.id;
       const radio = el('input', {
         id: inputId,
         type: 'radio',
         name: dimension.id,
         value: option.id,
-        checked: agreement[dimension.id] === option.id,
+        checked: isSelected,
         onChange: () => store.updateAgreementField(dimension.id, option.id)
       });
 
-      radiosForDimension.push(radio);
-      optionsWrap.appendChild(
-        el('label', { className: 'option-item', for: inputId }, [
-          radio,
-          el('span', { textContent: option.label })
-        ])
-      );
+      const labelNode = el('label', {
+        className: isSelected ? 'option-item is-selected' : 'option-item',
+        for: inputId
+      }, [
+        radio,
+        el('span', { textContent: option.label })
+      ]);
+
+      entries.push({ optionId: option.id, labelNode, radio });
+      optionsWrap.appendChild(labelNode);
     }
 
-    radioMap.set(dimension.id, radiosForDimension);
+    optionLabelMap.set(dimension.id, entries);
     fieldset.appendChild(optionsWrap);
     formCard.appendChild(fieldset);
   }
@@ -123,7 +160,7 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
     id: 'campo-nota',
     className: 'text-area',
     maxlength: '280',
-    placeholder: 'Ex.: Entre 9h e 11h costumo focar em tarefas técnicas sem reuniões.',
+    placeholder: 'Ex.: Entre 9h e 11h costumo focar em tarefas complexas sem reuniões.',
     onInput: (event) => store.updateAgreementField('notaExtra', event.target.value)
   }, agreement.notaExtra);
 
@@ -134,11 +171,11 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
     ])
   );
 
-  const previewCard = el('div', { className: 'card' }, [
+  const previewCard = el('div', { className: 'card card-accent' }, [
     el('h3', { textContent: 'Seu link privado para compartilhar' }),
     el('p', {
       className: 'field-hint',
-      textContent: 'Este link guarda suas preferências apenas no próprio endereço. Ao abrir, seu gestor ou colega vê 3 microações práticas para trabalhar bem com você.'
+      textContent: 'Suas escolhas ficam codificadas somente no endereço abaixo. Ao abrir, quem trabalha com você vê 3 microações práticas.'
     }),
     shareUrlBox,
     feedbackBanner,
@@ -178,11 +215,6 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
           nameInput.value = resetData.nome;
           roleInput.value = resetData.papel;
           noteInput.value = resetData.notaExtra;
-          for (const [dimId, radios] of radioMap.entries()) {
-            radios.forEach((r) => {
-              r.checked = r.value === resetData[dimId];
-            });
-          }
           showFeedback('Preferências restauradas para a seleção inicial.');
         }
       })
@@ -196,7 +228,7 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
 
   const layout = el('div', { className: 'grid-two' }, [
     formCard,
-    el('div', {}, [previewCard, weeklyPreview])
+    el('div', { className: 'sticky-col' }, [previewCard, weeklyPreview])
   ]);
 
   container.replaceChildren(intro, layout);
