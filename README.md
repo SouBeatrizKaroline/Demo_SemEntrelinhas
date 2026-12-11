@@ -2,11 +2,9 @@
 
 **Onboarding e comunicação literal no trabalho para pessoas neurodivergentes e seus gestores, sem exposição de diagnóstico médico.**
 
-Projeto desenvolvido pela **Equipe Infinito** na **8ª Edição do Autismo Tech 2026 (AT-Q4-2026)**.
-
 ## Por que o SemEntrelinhas existe?
 
-Na pesquisa de campo conduzida pela Equipe Infinito (`n = 29` respondentes, sendo 62,1% pessoas neurodivergentes e 24,1% rede de apoio):
+Em pesquisa de campo (`n = 29` respondentes, sendo 62,1% pessoas neurodivergentes e 24,1% rede de apoio):
 - **77,8%** das pessoas neurodivergentes apontaram **Comunicação e Convivência** como barreira recorrente (e 62,1% na amostra geral).
 - **88,9%** das pessoas neurodivergentes recorrem a **esforço extra com desgaste (masking)** para lidar com barreiras, enquanto apenas **27,8%** usam ferramentas ou apps hoje.
 - **79,3%** da amostra está trabalhando atualmente, mas a sobrecarga média atinge **3,56/5,0** entre neurodivergentes.
@@ -25,11 +23,13 @@ O **SemEntrelinhas** ataca o atrito diário nos **primeiros 90 dias de trabalho 
 O projeto segue separação estrita entre **domínio puro**, **estado previsível** e **interface acessível**, sem frameworks pesados nem dependências externas:
 
 ```text
-HackathonAutismoTech2026_SemEntrelinhas/
+Demo_SemEntrelinhas/
 ├── index.html                  # Entrada semântica HTML5 + ARIA + skip-link
 ├── package.json                # Configuração ESM e script de testes nativo
 ├── README.md                   # Documentação principal
 ├── LICENSE                     # Licença MIT
+├── assets/
+│   └── mascote.svg             # Ilustração vetorial do mascote
 ├── docs/
 │   └── ARQUITETURA.md          # Decisões arquiteturais (ADR), LGPD e roadmap
 ├── src/
@@ -80,20 +80,12 @@ Requer Node.js 18+:
 npm test
 ```
 
-## Como publicar no GitHub Pages (link aberto para jurados)
+## Como publicar no GitHub Pages
 
 1. No repositório no GitHub, abra **Settings > Pages**.
 2. Em **Build and deployment**, selecione **Deploy from a branch**.
 3. Escolha a branch **`main`** e a pasta **`/ (root)`**, depois clique em **Save**.
 4. Em cerca de 1 minuto, o link HTTPS público estará no ar, acessível sem login em qualquer navegador.
-
-## Equipe Infinito (Autismo Tech 2026)
-
-- Beatriz Karoline Cordeiro da Silva
-- Jefferson Alves Correia Lima
-- Guilherme Marques Antunes
-- Antonio Marcos da Silva Dantas Carvalho
-- Cristy Ellen Brito dos Santos
 
 ## Licença
 

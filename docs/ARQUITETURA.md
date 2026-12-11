@@ -1,6 +1,6 @@
 # Arquitetura de Software do SemEntrelinhas
 
-Este documento registra as decisões arquiteturais, os princípios de código limpo, a estratégia de privacidade (LGPD) e o caminho de escalabilidade do **SemEntrelinhas** (MVP da Equipe Infinito no Autismo Tech 2026).
+Este documento registra as decisões arquiteturais, os princípios de código limpo, a estratégia de privacidade (LGPD) e o caminho de escalabilidade do **SemEntrelinhas**.
 
 ## 1. Princípios Arquiteturais
 
@@ -39,15 +39,15 @@ Este documento registra as decisões arquiteturais, os princípios de código li
 ## 3. Decisões Arquiteturais (ADRs)
 
 - **ADR-01: Aplicação estática com ES Modules nativos (sem bundler no MVP).**
-  - *Motivo:* entrega funcional em prazo curto de hackathon, deploy imediato no GitHub Pages (HTTPS sem login), manutenção simples pelos 5 integrantes da equipe e custo zero de hospedagem.
+  - *Motivo:* entrega funcional rápida, deploy imediato no GitHub Pages (HTTPS sem login), manutenção simples e custo zero de hospedagem.
 - **ADR-02: Compartilhamento via hash Base64URL em vez de banco de dados no MVP.**
-  - *Motivo:* elimina risco de vazamento de dados pessoais, dispensa cadastro/login (reduzindo atrito de adoção) e permite uso imediato durante o próprio hackathon.
+  - *Motivo:* elimina risco de vazamento de dados pessoais, dispensa cadastro/login (reduzindo atrito de adoção) e permite uso imediato em qualquer navegador.
 - **ADR-03: Motor determinístico local no Tradutor de Demandas.**
   - *Motivo:* funciona offline, tem latência zero, custo zero por requisição e comportamento previsível sem depender de chaves de API no front-end.
 
-## 4. Caminho de Escalabilidade (Pós-Hackathon / B2B SaaS)
+## 4. Caminho de Escalabilidade (B2B SaaS)
 
 A camada de domínio pura (`src/js/domain/`) foi desenhada para ser reaproveitada sem reescrita nas próximas fases:
 - **Fase 2 (Integrações B2B):** encapsular `demandTranslator.js` e `managerTranslator.js` em extensões para Microsoft Teams, Slack e Jira, mantendo o processamento local ou via backend corporativo com SSO.
-- **Fase 3 (Painel de RH e Retenção):** adicionar métricas agregadas e anônimas (nunca individuais) de aderência de combinados nos primeiros 90 dias, integrável a parceiros de empregabilidade como aTip e Mindversa.
+- **Fase 3 (Painel de RH e Retenção):** adicionar métricas agregadas e anônimas (nunca individuais) de aderência de combinados nos primeiros 90 dias, integrável a parceiros de empregabilidade e RH.
 - **Fase 4 (IA híbrida opcional):** combinar o motor determinístico (camada gratuita e rápida) com modelos de linguagem configurados por empresa (camada paga B2B) para reescrita contextual de documentos internos.

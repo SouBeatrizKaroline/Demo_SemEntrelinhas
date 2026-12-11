@@ -9,8 +9,8 @@ import { analyzeDemand, SAMPLE_DEMANDS } from '../src/js/domain/demandTranslator
 test('agreementCodec: codifica e decodifica com integridade e acentuação PT-BR', () => {
   const original = {
     ...createInitialAgreement(),
-    nome: 'Beatriz Karoline',
-    papel: 'Equipe Infinito (Produto e Dev)',
+    nome: 'Ana Paula',
+    papel: 'Produto e Desenvolvimento',
     reunioes: 'blocos_curtos',
     notaExtra: 'Melhor foco das 9h às 11h, sem chamadas inesperadas.'
   };
@@ -43,7 +43,7 @@ test('agreementCodec: retorna erro controlado para token corrompido', () => {
 test('managerTranslator: gera 3 microações semanais, roteiro 1:1 e marcos 30/60/90 dias', () => {
   const agreement = {
     ...createInitialAgreement(),
-    nome: 'Jefferson',
+    nome: 'Carlos',
     papel: 'Desenvolvimento'
   };
 
@@ -52,7 +52,7 @@ test('managerTranslator: gera 3 microações semanais, roteiro 1:1 e marcos 30/6
   assert.equal(playbook.allActions.length, 5);
   assert.equal(playbook.ritual1on1.length, 3);
   assert.equal(playbook.milestones306090.length, 3);
-  assert.match(playbook.headline, /Jefferson/);
+  assert.match(playbook.headline, /Carlos/);
 
   const plainText = formatAgreementPlainText(agreement);
   assert.match(plainText, /ACORDO DE TRABALHO \(SemEntrelinhas\)/);

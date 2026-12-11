@@ -85,7 +85,7 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
     type: 'text',
     className: 'text-input',
     maxlength: '160',
-    placeholder: 'Ex.: Beatriz, Jefferson, Ana',
+    placeholder: 'Ex.: Ana, Lucas, Carla',
     value: agreement.nome,
     onInput: (event) => store.updateAgreementField('nome', event.target.value)
   });
@@ -95,7 +95,7 @@ export function mountAgreementView(container, store, onOpenManagerPreview) {
     type: 'text',
     className: 'text-input',
     maxlength: '160',
-    placeholder: 'Ex.: Produto, Financeiro, Dev, Equipe Infinito',
+    placeholder: 'Ex.: Produto, Financeiro, Dev, Atendimento',
     value: agreement.papel,
     onInput: (event) => store.updateAgreementField('papel', event.target.value)
   });
